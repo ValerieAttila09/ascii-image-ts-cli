@@ -2,12 +2,27 @@
   "name": "ascii-image",
   "type": "module",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "description": "Convert images to colored ASCII art in the terminal",
+  "main": "dist/cli.js",
+  "bin": {
+    "ascii-image": "./dist/cli.js"
   },
-  "keywords": [],
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/cli.js",
+    "dev": "ts-node src/cli.ts",
+    "lint": "eslint src/**/*.ts",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "clean": "if exist dist rmdir /s /q dist",
+    "prebuild": "npm run clean"
+  },
+  "keywords": [
+    "ascii",
+    "image",
+    "converter",
+    "cli",
+    "terminal"
+  ],
   "author": "",
   "license": "ISC",
   "dependencies": {
@@ -16,5 +31,15 @@
     "jimp": "^1.6.0",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3"
+  },
+  "ts-node": {
+    "esm": true,
+    "experimentalSpecifierResolution": "node"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "eslint": "^9.0.0",
+    "prettier": "^3.0.0"
   }
 }
